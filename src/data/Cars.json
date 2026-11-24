@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "ranking": "S",
+    "name": "Ferrari 360",
+    "top_speed": 295,
+    "zero_to_hundred": 4.5,
+    "cylinder": 8,
+    "ccm": 3586,
+    "horsepower": 400,
+    "rarity": "Epic",
+    "unlocked": true
+  },
+  {
+    "id": 2,
+    "ranking": "S",
+    "name": "BMW M4",
+    "top_speed": 290,
+    "zero_to_hundred": 3.9,
+    "cylinder": 6,
+    "ccm": 2993,
+    "horsepower": 510,
+    "rarity": "Rare",
+    "unlocked": false
+  }
+]

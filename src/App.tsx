@@ -2,6 +2,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Menu from "./components/Menu";
+import Garage from "./components/Garage";
 //import Game from "./components/Game";
 //import Garage from "./components/Garage";
 //import Statistics from "./components/Statistics";
@@ -12,6 +13,7 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Menu />} />
+            <Route path="/garage" element={<Garage />} />
         </Routes>
       </BrowserRouter>
   );

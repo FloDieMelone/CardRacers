@@ -1,3 +1,4 @@
+
 import type { ICar } from "../models/ICar.ts";
 
 export class Car implements ICar {
@@ -9,6 +10,8 @@ export class Car implements ICar {
     cylinder: number;
     ccm: number;
     horsepower: number;
+    rarity: string;
+    unlocked: boolean;
 
     constructor(
         id: number,
@@ -18,7 +21,9 @@ export class Car implements ICar {
         zero_to_hundred: number,
         cylinder: number,
         ccm: number,
-        horsepower: number
+        horsepower: number,
+        rarity: string,
+        unlocked: boolean
     ) {
         this.id = id;
         this.ranking = ranking;
@@ -28,6 +33,8 @@ export class Car implements ICar {
         this.cylinder = cylinder;
         this.ccm = ccm;
         this.horsepower = horsepower;
+        this.rarity = rarity;
+        this.unlocked = unlocked;
     }
 
     getStats() {
@@ -60,7 +67,9 @@ export class Car implements ICar {
             zero_to_hundred: this.zero_to_hundred,
             cylinder: this.cylinder,
             ccm: this.ccm,
-            horsepower: this.horsepower
+            horsepower: this.horsepower,
+            rarity: this.rarity,
+            unlocked: this.unlocked
         };
     }
 }

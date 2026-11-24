@@ -6,5 +6,7 @@ export interface ICar {
     zero_to_hundred: number,
     cylinder: number,
     ccm: number,
-    horsepower: number
+    horsepower: number,
+    rarity: string,
+    unlocked: boolean
 }
