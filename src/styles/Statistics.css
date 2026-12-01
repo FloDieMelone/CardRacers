@@ -1,0 +1,46 @@
+.statistics-button {
+    width: 220px;
+    padding: 14px;
+    margin-top: 25px;
+
+    border: 4px solid #171717;
+    border-radius: 12px;
+    background: #f2bd45;
+    color: #252525;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+
+    box-shadow: 5px 5px 0 #111;
+    transition: 0.15s ease;
+}
+
+.statistics-button:hover {
+    transform: scale(1.06) rotate(-2deg);
+    background: #fff176;
+}
+
+.statistics-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: 1px 1px 0 #111;
+}
+
+.statistics-button {
+    position: fixed;
+    top: 25px;
+    left: 25px;
+    width: 220px;
+    margin-top: 0;
+}
+
+h1 {
+    font-family: 'Black Ops One', cursive;
+    font-size: 62px;
+    color: #ffe45c;
+    text-shadow: 4px 4px 0 #a74420, 7px 7px 0 #171717;
+    margin: 10px 0 35px;
+    transform: rotate(-3deg);
+    text-align: center;
+}
