@@ -13,6 +13,8 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Menu />} />
+          <Route path="/settings" element={<Settings />} />
+          <Route path="/play" element={<Play />} />
         </Routes>
       </BrowserRouter>
   );
