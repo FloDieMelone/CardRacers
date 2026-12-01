@@ -1,23 +1,60 @@
+
 import "./../styles/Settings.css";
-//import { useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
+
+interface ISettings {
+    player1: string;
+    player2: string;
+    winningPoints: number;
+    masterVolume: number;
+    musicVolume: number;
+    effectsVolume: number;
+    muteAll: boolean;
+    backgroundMusic: boolean;
+    gameSounds: boolean;
+    buttonSounds: boolean;
+}
+
+const defaultSettings: ISettings = {
+    player1: "Player 1",
+    player2: "Player 2",
+    winningPoints: 10,
+    masterVolume: 100,
+    musicVolume: 50,
+    effectsVolume: 70,
+    muteAll: false,
+    backgroundMusic: true,
+    gameSounds: true,
+    buttonSounds: true
+};
 
 const Settings = () => {
 
-    // Game Settings
-    const [player1, setPlayer1] = useState("Player 1");
-    const [player2, setPlayer2] = useState("Player 2");
-    const [winningPoints, setWinningPoints] = useState(10);
+    // Settings laden
+    const [settings, setSettings] = useState<ISettings>(() => {
+        const savedSettings = localStorage.getItem("autoQuartettSettings");
 
-    // Audio Settings
-    const [masterVolume, setMasterVolume] = useState(100);
-    const [musicVolume, setMusicVolume] = useState(50);
-    const [effectsVolume, setEffectsVolume] = useState(70);
+        if (savedSettings) {
+            try {
+                return {
+                    ...defaultSettings,
+                    ...JSON.parse(savedSettings)
+                };
+            } catch {
+                return defaultSettings;
+            }
+        }
 
-    const [muteAll, setMuteAll] = useState(false);
-    const [backgroundMusic, setBackgroundMusic] = useState(true);
-    const [gameSounds, setGameSounds] = useState(true);
-    const [buttonSounds, setButtonSounds] = useState(true);
+        return defaultSettings;
+    });
+
+    // Settings automatisch speichern
+    useEffect(() => {
+        localStorage.setItem(
+            "autoQuartettSettings",
+            JSON.stringify(settings)
+        );
+    }, [settings]);
 
     return (
         <div className="settings">
@@ -29,53 +66,71 @@ const Settings = () => {
             <label>Player 1</label>
             <input
                 type="text"
-                value={player1}
-                onChange={e => setPlayer1(e.target.value)}
+                value={settings.player1}
+                onChange={e => setSettings({
+                    ...settings,
+                    player1: e.target.value
+                })}
             />
 
             <label>Player 2</label>
             <input
                 type="text"
-                value={player2}
-                onChange={e => setPlayer2(e.target.value)}
+                value={settings.player2}
+                onChange={e => setSettings({
+                    ...settings,
+                    player2: e.target.value
+                })}
             />
 
-            <label>Winning Points: {winningPoints}</label>
+            <label>Winning Points: {settings.winningPoints}</label>
             <input
                 type="range"
                 min="1"
                 max="50"
-                value={winningPoints}
-                onChange={e => setWinningPoints(Number(e.target.value))}
+                value={settings.winningPoints}
+                onChange={e => setSettings({
+                    ...settings,
+                    winningPoints: Number(e.target.value)
+                })}
             />
 
             <h2>Audio Settings</h2>
 
-            <label>Master Volume: {masterVolume}%</label>
+            <label>Master Volume: {settings.masterVolume}%</label>
             <input
                 type="range"
                 min="0"
                 max="100"
-                value={masterVolume}
-                onChange={e => setMasterVolume(Number(e.target.value))}
+                value={settings.masterVolume}
+                onChange={e => setSettings({
+                    ...settings,
+                    masterVolume: Number(e.target.value)
+                })}
             />
 
-            <label>Music Volume: {musicVolume}%</label>
+            <label>Music Volume: {settings.musicVolume}%</label>
             <input
                 type="range"
                 min="0"
                 max="100"
-                value={musicVolume}
-                onChange={e => setMusicVolume(Number(e.target.value))}
+                value={settings.musicVolume}
+                onChange={e => setSettings({
+                    ...settings,
+                    musicVolume: Number(e.target.value)
+                })}
             />
 
-            <label>Effects Volume: {effectsVolume}%</label>
+            <label>Effects Volume: {settings.effectsVolume}%</label>
             <input
                 type="range"
                 min="0"
                 max="100"
-                value={effectsVolume}
-                onChange={e => setEffectsVolume(Number(e.target.value))}
+                value={settings.effectsVolume}
+                onChange={e => setSettings({
+                    ...settings,
+                    effectsVolume: Number(e.target.value)
+                })}
             />
 
             <h3>Sound Options</h3>
@@ -83,8 +138,11 @@ const Settings = () => {
             <label>
                 <input
                     type="checkbox"
-                    checked={muteAll}
-                    onChange={e => setMuteAll(e.target.checked)}
+                    checked={settings.muteAll}
+                    onChange={e => setSettings({
+                        ...settings,
+                        muteAll: e.target.checked
+                    })}
                 />
                 Mute All
             </label>
@@ -92,8 +150,11 @@ const Settings = () => {
             <label>
                 <input
                     type="checkbox"
-                    checked={backgroundMusic}
-                    onChange={e => setBackgroundMusic(e.target.checked)}
+                    checked={settings.backgroundMusic}
+                    onChange={e => setSettings({
+                        ...settings,
+                        backgroundMusic: e.target.checked
+                    })}
                 />
                 Background Music
             </label>
@@ -101,8 +162,11 @@ const Settings = () => {
             <label>
                 <input
                     type="checkbox"
-                    checked={gameSounds}
-                    onChange={e => setGameSounds(e.target.checked)}
+                    checked={settings.gameSounds}
+                    onChange={e => setSettings({
+                        ...settings,
+                        gameSounds: e.target.checked
+                    })}
                 />
                 Game Sounds
             </label>
@@ -110,8 +174,11 @@ const Settings = () => {
             <label>
                 <input
                     type="checkbox"
-                    checked={buttonSounds}
-                    onChange={e => setButtonSounds(e.target.checked)}
+                    checked={settings.buttonSounds}
+                    onChange={e => setSettings({
+                        ...settings,
+                        buttonSounds: e.target.checked
+                    })}
                 />
                 Button Sounds
             </label>
