@@ -22,7 +22,7 @@ export default function Menu() {
                     <div className="menu-buttons">
                         <button
                             className="menu-button play"
-                            onClick={() => navigate("/game")}
+                            onClick={() => navigate("/play")}
                         >
                             ▶ PLAY
                         </button>
