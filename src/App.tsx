@@ -1,7 +1,7 @@
 
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
-import Menu from "./components/Menu";
+import Menu from "./pages/game/Menu.tsx";
 //import Game from "./components/Game";
 //import Garage from "./components/Garage";
 //import Statistics from "./components/Statistics";

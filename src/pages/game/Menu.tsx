@@ -1,6 +1,6 @@
 
 import { useNavigate } from "react-router-dom";
-import "../styles/MainMenu.css";
+import "../../styles/MainMenu.css";
 
 export default function Menu() {
     const navigate = useNavigate();
